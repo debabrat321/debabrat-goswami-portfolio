@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Debabrat Goswami — Cybersecurity Researcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#070b12;--bg2:#0d1420;--bg3:#111a2b;
+  --accent:#00e5a0;--accent2:#0084ff;--accent3:#7c3aed;
+  --text:#e8f0fe;--muted:#7a8ba8;--muted2:#a8b8cc;
+  --border:rgba(0,229,160,0.13);--border2:rgba(255,255,255,0.05);
+  --card:rgba(255,255,255,0.025);
+  --mono:'Space Mono',monospace;--sans:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.7;overflow-x:hidden}
+
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(0,229,160,0.025) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(0,229,160,0.025) 1px,transparent 1px);
+  background-size:52px 52px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;
+  justify-content:space-between;padding:.9rem 4vw;
+  background:rgba(7,11,18,0.93);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.1em}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{font-size:12px;color:var(--muted);text-decoration:none;letter-spacing:.04em;transition:color .2s}
+.nav-links a:hover{color:var(--accent)}
+
+section{position:relative;z-index:1}
+.container{max-width:1120px;margin:0 auto;padding:0 4vw}
+.sp{padding:6rem 4vw}
+.sp-alt{padding:6rem 4vw;background:rgba(255,255,255,0.012)}
+
+/* SECTION LABEL */
+.slabel{font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:.14em;
+  text-transform:uppercase;margin-bottom:.7rem;display:flex;align-items:center;gap:10px}
+.slabel::before{content:'';width:28px;height:1px;background:var(--accent)}
+h2{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:600;letter-spacing:-.02em;margin-bottom:2.5rem}
+
+/* ─── HERO ─── */
+#hero{min-height:100vh;display:flex;align-items:center;padding:7rem 4vw 4rem}
+.hero-inner{max-width:1120px;margin:0 auto;width:100%}
+.hbadge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;
+  color:var(--accent);border:1px solid rgba(0,229,160,0.28);border-radius:999px;
+  padding:5px 15px;margin-bottom:2rem;background:rgba(0,229,160,0.05)}
+.hbadge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+h1{font-size:clamp(2.8rem,6vw,5rem);font-weight:600;line-height:1.08;letter-spacing:-.03em;margin-bottom:.6rem}
+h1 em{color:var(--accent);font-style:normal}
+.hsub{font-family:var(--mono);font-size:clamp(.78rem,1.4vw,.95rem);color:var(--muted);
+  margin-bottom:1.6rem;letter-spacing:.06em}
+.hdesc{max-width:640px;color:var(--muted);font-size:1.05rem;margin-bottom:2.5rem;line-height:1.9}
+.hcta{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:4rem}
+.btn-fill{font-family:var(--mono);font-size:12px;letter-spacing:.05em;padding:12px 28px;
+  border-radius:6px;background:var(--accent);color:#060a10;font-weight:700;
+  text-decoration:none;transition:opacity .2s;border:none;cursor:pointer}
+.btn-fill:hover{opacity:.82}
+.btn-line{font-family:var(--mono);font-size:12px;letter-spacing:.05em;padding:12px 28px;
+  border-radius:6px;border:1px solid rgba(0,229,160,.3);color:var(--accent);
+  text-decoration:none;background:none;transition:background .2s;cursor:pointer}
+.btn-line:hover{background:rgba(0,229,160,.07)}
+.hstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:1px;border:1px solid var(--border);border-radius:12px;overflow:hidden;
+  max-width:580px;background:var(--border)}
+.hstat{background:var(--bg2);padding:1.2rem 1.4rem}
+.hstat-n{font-family:var(--mono);font-size:1.4rem;color:var(--accent);font-weight:700}
+.hstat-l{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.35}
+
+/* ─── ABOUT ─── */
+.agrid{display:grid;grid-template-columns:1.2fr 1fr;gap:4rem;align-items:start}
+.atext p{color:var(--muted);margin-bottom:1.2rem;line-height:1.88}
+.itags{display:flex;flex-wrap:wrap;gap:7px;margin-top:1.4rem}
+.itag{font-family:var(--mono);font-size:10px;padding:4px 11px;border-radius:4px;
+  border:1px solid rgba(0,229,160,.18);color:var(--accent);background:rgba(0,229,160,.04)}
+.acards{display:flex;flex-direction:column;gap:.85rem}
+.acard{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem 1.3rem}
+.acard-l{font-family:var(--mono);font-size:9px;color:var(--accent);letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:.3rem}
+.acard-v{font-size:13.5px;color:var(--text)}
+.acard-v a{color:var(--accent);text-decoration:none}
+
+/* ─── RESEARCH WORK ─── */
+.rw-card{background:var(--card);border:1px solid var(--border);border-radius:18px;
+  margin-bottom:2.5rem;overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.rw-card:hover{border-color:rgba(0,229,160,.3);box-shadow:0 0 40px rgba(0,229,160,.04)}
+
+/* Card header — always visible */
+.rw-header{padding:2rem 2.5rem;position:relative}
+.rw-header::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--accent),transparent)}
+.rw-type{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;
+  letter-spacing:.08em;padding:3px 10px;border-radius:3px;margin-bottom:1rem}
+.rw-type.thesis{color:#f59e0b;border:1px solid rgba(245,158,11,.3);background:rgba(245,158,11,.06)}
+.rw-type.report{color:#60a5fa;border:1px solid rgba(96,165,250,.3);background:rgba(96,165,250,.06)}
+.rw-type.project{color:#a78bfa;border:1px solid rgba(167,139,250,.3);background:rgba(167,139,250,.06)}
+.rw-title{font-size:1.2rem;font-weight:600;line-height:1.4;margin-bottom:.6rem}
+.rw-meta-row{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-bottom:1.2rem}
+.rw-meta-item{font-family:var(--mono);font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.rw-overview{font-size:14px;color:var(--muted2);line-height:1.8;margin-bottom:1.4rem;max-width:860px}
+.rw-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.4rem}
+.rw-pill{font-family:var(--mono);font-size:10px;padding:3px 9px;border-radius:3px}
+.rw-pill.purple{background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.22);color:#a78bfa}
+.rw-pill.blue{background:rgba(0,132,255,.1);border:1px solid rgba(0,132,255,.22);color:#60a5fa}
+.rw-pill.green{background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.22);color:#34d399}
+.rw-key-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:1px;background:var(--border);border-radius:10px;overflow:hidden;margin-bottom:1.4rem}
+.rkm{background:var(--bg2);padding:.9rem 1.1rem}
+.rkm-v{font-family:var(--mono);font-size:1.2rem;color:var(--accent);font-weight:700}
+.rkm-l{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.35}
+
+/* Expand toggle */
+.rw-toggle-bar{padding:.9rem 2.5rem;border-top:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:space-between;cursor:pointer;
+  background:rgba(0,229,160,.018);transition:background .2s}
+.rw-toggle-bar:hover{background:rgba(0,229,160,.04)}
+.rw-toggle-label{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.06em;
+  display:flex;align-items:center;gap:8px}
+.rw-toggle-icon{font-size:16px;transition:transform .3s;display:inline-block}
+.rw-toggle-icon.open{transform:rotate(180deg)}
+
+/* Technical doc body */
+.rw-body{display:none;border-top:1px solid var(--border2)}
+.rw-body.open{display:block}
+
+/* Doc nav tabs */
+.doc-tabs{display:flex;gap:0;border-bottom:1px solid var(--border2);overflow-x:auto;padding:0 2.5rem}
+.dtab{font-family:var(--mono);font-size:11px;letter-spacing:.04em;padding:.9rem 1.2rem;
+  color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;
+  white-space:nowrap;transition:color .2s,border-color .2s}
+.dtab:hover{color:var(--text)}
+.dtab.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* Doc sections */
+.doc-section{display:none;padding:2rem 2.5rem}
+.doc-section.active{display:block}
+
+/* Content styles within docs */
+.doc-section h3{font-size:1rem;font-weight:600;color:var(--text);margin-bottom:.8rem;margin-top:1.6rem}
+.doc-section h3:first-child{margin-top:0}
+.doc-section p{font-size:14px;color:var(--muted2);line-height:1.85;margin-bottom:.9rem}
+.doc-section ul{padding-left:1.2rem;margin-bottom:.9rem}
+.doc-section ul li{font-size:14px;color:var(--muted2);line-height:1.7;margin-bottom:.3rem}
+.doc-section ul li::marker{color:var(--accent)}
+
+/* Highlight box */
+.hbox{background:rgba(0,229,160,.04);border:1px solid rgba(0,229,160,.15);
+  border-radius:8px;padding:1.1rem 1.4rem;margin:.8rem 0 1rem}
+.hbox p{margin:0;color:var(--muted2)}
+
+/* Code/formula block */
+.fblock{background:#0a0f1a;border:1px solid rgba(255,255,255,.07);border-radius:8px;
+  padding:1rem 1.4rem;margin:.6rem 0 1rem;font-family:var(--mono);font-size:12px;
+  color:#7ee787;line-height:1.7;overflow-x:auto}
+
+/* Results table */
+.rt-wrap{overflow-x:auto;margin:.6rem 0 1rem}
+.rtbl{width:100%;border-collapse:collapse;font-size:13px}
+.rtbl th{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--accent);
+  text-align:left;padding:8px 12px;border-bottom:1px solid var(--border);
+  text-transform:uppercase;background:rgba(0,229,160,.03)}
+.rtbl td{padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.035);color:var(--muted2);font-size:13px}
+.rtbl tr:hover td{background:rgba(255,255,255,.02)}
+.best{color:var(--accent);font-weight:700;font-family:var(--mono)}
+.pm{color:#34d399;font-style:italic}
+
+/* Step list */
+.steps{display:flex;flex-direction:column;gap:.7rem;margin:.5rem 0 1rem}
+.step{display:flex;gap:12px;align-items:flex-start}
+.step-n{font-family:var(--mono);font-size:10px;color:var(--accent);
+  background:rgba(0,229,160,.07);border:1px solid rgba(0,229,160,.18);
+  border-radius:4px;padding:2px 8px;flex-shrink:0;margin-top:3px;letter-spacing:.04em}
+.step-t{font-size:14px;color:var(--muted2);line-height:1.65}
+.step-t strong{color:var(--text);font-weight:500}
+
+/* Two-col layout inside doc */
+.doc-2col{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:.6rem 0}
+.doc-box{background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:1.2rem}
+.doc-box h4{font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:.8rem}
+.doc-box p,.doc-box li{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* Metric mini-grid inside doc */
+.mini-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:1px;background:var(--border);border-radius:9px;overflow:hidden;margin:.6rem 0 1rem}
+.mm{background:var(--bg2);padding:.85rem 1rem}
+.mm-v{font-family:var(--mono);font-size:1.1rem;color:var(--accent);font-weight:700}
+.mm-l{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.3}
+
+/* ─── EXPERIENCE ─── */
+.timeline{position:relative}
+.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:0;
+  width:1px;background:linear-gradient(var(--accent),transparent)}
+.tli{padding-left:2.4rem;margin-bottom:2.4rem;position:relative}
+.tli::before{content:'';position:absolute;left:-4px;top:8px;width:9px;height:9px;
+  border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+.tlh{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.4rem}
+.tl-role{font-weight:600;font-size:.98rem}
+.tl-co{color:var(--accent);font-size:.88rem;margin:.1rem 0}
+.tl-dt{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.04em;white-space:nowrap}
+.tl-desc{font-size:13.5px;color:var(--muted);margin-top:.55rem;line-height:1.72}
+
+/* ─── EDUCATION ─── */
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.edu-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:2rem}
+.edu-deg{font-weight:600;font-size:1.05rem;margin-bottom:.3rem}
+.edu-uni{color:var(--accent);font-size:.88rem;margin-bottom:.25rem}
+.edu-yr{font-family:var(--mono);font-size:10px;color:var(--muted);margin-bottom:.9rem}
+.edu-gr{display:inline-block;font-family:var(--mono);font-size:10px;color:#34d399;
+  border:1px solid rgba(52,211,153,.3);background:rgba(52,211,153,.07);
+  padding:3px 10px;border-radius:999px}
+.edu-body{font-size:13px;color:var(--muted);margin-top:.9rem;line-height:1.65}
+.edu-body strong{color:var(--text);font-weight:500}
+
+/* ─── SKILLS ─── */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1.1rem}
+.sg{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.3rem}
+.sg-t{font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:.11em;
+  text-transform:uppercase;margin-bottom:.85rem}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:12px;padding:4px 10px;border-radius:4px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);color:var(--text)}
+
+/* ─── CERTS ─── */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:.9rem}
+.ccard{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.1rem 1.3rem}
+.ccard-n{font-weight:500;font-size:13.5px;margin-bottom:3px}
+.ccard-i{font-family:var(--mono);font-size:10px;color:var(--accent)}
+.ccard-y{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* ─── CONTACT ─── */
+.contact-inner{max-width:680px;margin:0 auto;text-align:center}
+.contact-inner h2{font-size:clamp(1.8rem,3.5vw,2.7rem);margin-bottom:1rem}
+.contact-inner p{color:var(--muted);margin-bottom:2.5rem;font-size:1rem}
+.clinks{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.clink{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;
+  padding:11px 22px;border-radius:8px;border:1px solid var(--border);color:var(--text);
+  text-decoration:none;transition:border-color .2s,background .2s}
+.clink:hover{border-color:rgba(0,229,160,.45);background:rgba(0,229,160,.04)}
+.clink svg{width:14px;height:14px;fill:var(--accent);flex-shrink:0}
+
+footer{border-top:1px solid var(--border);padding:1.8rem 4vw;text-align:center;
+  font-family:var(--mono);font-size:11px;color:var(--muted)}
+
+@media(max-width:780px){
+  .agrid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .doc-2col{grid-template-columns:1fr}
+  .tlh{flex-direction:column}
+  .rw-header{padding:1.5rem}
+  .doc-section{padding:1.5rem}
+  .doc-tabs{padding:0 1rem}
+}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<nav>
+  <span class="nav-logo">DEBABRAT_GOSWAMI.research</span>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#work">Research Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ════════ HERO ════════ -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hbadge">Open to PhD Positions · Cybersecurity &amp; AI</div>
+    <h1>Debabrat<br><em>Goswami</em></h1>
+    <div class="hsub">// Cybersecurity Researcher &nbsp;·&nbsp; AI for Security &nbsp;·&nbsp; Federated Learning</div>
+    <p class="hdesc">Researcher and practitioner at the intersection of deep learning, network security, and distributed systems. Building intelligent systems that protect critical infrastructure against zero-day attacks in IIoT and 5G environments.</p>
+    <div class="hcta">
+      <a href="#work" class="btn-fill">View Research Work</a>
+      <a href="mailto:debabratgoswami321@gmail.com" class="btn-line">Get in Touch</a>
+    </div>
+    <div class="hstats">
+      <div class="hstat"><div class="hstat-n">99.75%</div><div class="hstat-l">Peak Detection Accuracy</div></div>
+      <div class="hstat"><div class="hstat-n">3</div><div class="hstat-l">Research Projects</div></div>
+      <div class="hstat"><div class="hstat-n">EPSRC</div><div class="hstat-l">UK Funded Work</div></div>
+      <div class="hstat"><div class="hstat-n">5G</div><div class="hstat-l">Federated FL Deployed</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ ABOUT ════════ -->
+<section id="about" class="sp">
+<div class="container">
+  <div class="slabel">About</div>
+  <h2>Research Profile</h2>
+  <div class="agrid">
+    <div class="atext">
+      <p>I am a cybersecurity researcher and practitioner with a strong foundation across artificial intelligence, network security, threat intelligence, and distributed systems. My postgraduate study in Cyber Security at Cardiff University (NCSC-certified programme) has equipped me with rigorous research methodology and deep appreciation for computational approaches to real-world security challenges.</p>
+      <p>What distinguishes my profile is the combination of academic rigour and sustained industry practice. Across roles in security operations, infrastructure, and engineering, I have worked at the intersection of theory and deployment — observing firsthand where current security approaches succeed and where they fall short. I co-founded Kloudform, a cybersecurity startup, which sharpened my ability to frame research problems with genuine real-world impact.</p>
+      <p>I am now seeking doctoral research that produces an original, sustained contribution to the cybersecurity field — particularly in AI-driven threat detection, privacy-preserving security, and next-generation network protection.</p>
+      <div class="itags">
+        <span class="itag">AI &amp; ML for Security</span><span class="itag">Federated Learning</span>
+        <span class="itag">Intrusion Detection</span><span class="itag">Zero-Day Attacks</span>
+        <span class="itag">5G / 6G Security</span><span class="itag">Differential Privacy</span>
+        <span class="itag">IIoT Security</span><span class="itag">Anomaly Detection</span>
+      </div>
+    </div>
+    <div class="acards">
+      <div class="acard"><div class="acard-l">Location</div><div class="acard-v">Southampton, United Kingdom</div></div>
+      <div class="acard"><div class="acard-l">Status</div><div class="acard-v">Seeking PhD Admission · 2025</div></div>
+      <div class="acard"><div class="acard-l">Email</div><div class="acard-v"><a href="mailto:debabratgoswami321@gmail.com">debabratgoswami321@gmail.com</a></div></div>
+      <div class="acard"><div class="acard-l">LinkedIn</div><div class="acard-v"><a href="https://www.linkedin.com/in/debabrat-goswami" target="_blank">linkedin.com/in/debabrat-goswami</a></div></div>
+      <div class="acard"><div class="acard-l">GitHub</div><div class="acard-v"><a href="https://github.com/debabrat321" target="_blank">github.com/debabrat321</a></div></div>
+      <div class="acard"><div class="acard-l">MSc Supervisor</div><div class="acard-v">Dr. Neetesh Saxena · Cardiff University</div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ════════ RESEARCH WORK ════════ -->
+<section id="work" class="sp-alt">
+<div class="container">
+  <div class="slabel">Research Work</div>
+  <h2>Research Projects &amp; Technical Documentation</h2>
+
+  <!-- ══ WORK 1: MSc Thesis ══ -->
+  <div class="rw-card">
+    <div class="rw-header">
+      <div class="rw-type thesis">MSc Dissertation · Cardiff University · Oct 2023</div>
+      <div class="rw-title">Securing Critical Infrastructure: Deep Learning-based Threat Detection in IIoT against Zero-day Attacks</div>
+      <div class="rw-meta-row">
+        <span class="rw-meta-item">Author: Debabrat Goswami [22078377]</span>
+        <span class="rw-meta-item">Supervisor: Dr. Neetesh Saxena</span>
+        <span class="rw-meta-item">Module: CMT400 · MSc Cyber Security (NCSC)</span>
+      </div>
+      <div class="rw-overview">
+        Designed and evaluated an advanced Intrusion Detection System (IDS) combining Autoencoder-based anomaly detection with RNN, LSTM, and GRU deep learning models to detect zero-day attacks in IIoT critical infrastructure. Introduced XGBoost-based feature selection reducing 41+ features to 20 optimal features. Outperformed all compared state-of-the-art methods on two benchmark IDS datasets.
+      </div>
+      <div class="rw-pills">
+        <span class="rw-pill purple">Deep Learning</span><span class="rw-pill purple">Autoencoder</span>
+        <span class="rw-pill purple">LSTM / GRU / RNN</span><span class="rw-pill purple">XGBoost Feature Selection</span>
+        <span class="rw-pill purple">IDS</span><span class="rw-pill purple">Zero-Day Detection</span>
+        <span class="rw-pill purple">NSL-KDD</span><span class="rw-pill purple">UNSW-NB15</span>
+        <span class="rw-pill purple">Critical Infrastructure</span>
+      </div>
+      <div class="rw-key-metrics">
+        <div class="rkm"><div class="rkm-v">99.75%</div><div class="rkm-l">Best test accuracy (UNSW-NB15 multiclass)</div></div>
+        <div class="rkm"><div class="rkm-v">86.79%</div><div class="rkm-l">Best test accuracy (NSL-KDD binary)</div></div>
+        <div class="rkm"><div class="rkm-v">20</div><div class="rkm-l">Optimal features selected from 41+</div></div>
+        <div class="rkm"><div class="rkm-v">4</div><div class="rkm-l">DL architectures benchmarked</div></div>
+        <div class="rkm"><div class="rkm-v">2</div><div class="rkm-l">Benchmark IDS datasets evaluated</div></div>
+      </div>
+    </div>
+
+    <div class="rw-toggle-bar" onclick="toggleDoc('doc1','icon1')">
+      <span class="rw-toggle-label">
+        <span>View Full Technical Documentation</span>
+      </span>
+      <span class="rw-toggle-icon" id="icon1">▼</span>
+    </div>
+
+    <div class="rw-body" id="doc1">
+      <!-- TABS -->
+      <div class="doc-tabs">
+        <div class="dtab active" onclick="showTab(this,'t1-intro')">Introduction</div>
+        <div class="dtab" onclick="showTab(this,'t1-bg')">Background</div>
+        <div class="dtab" onclick="showTab(this,'t1-method')">Methodology</div>
+        <div class="dtab" onclick="showTab(this,'t1-results')">Results &amp; Analysis</div>
+        <div class="dtab" onclick="showTab(this,'t1-compare')">Comparison</div>
+        <div class="dtab" onclick="showTab(this,'t1-conclude')">Conclusion &amp; Future Work</div>
+      </div>
+
+      <!-- Introduction -->
+      <div class="doc-section active" id="t1-intro">
+        <h3>Research Motivation</h3>
+        <p>The Industrial Internet of Things (IIoT) has experienced rapid expansion, becoming a vital component of national critical infrastructure — spanning petrochemical plants, power grids, water systems, nuclear energy, and transportation. This growth has been matched by a surge in cyber-attacks against these systems, with zero-day attacks being among the most dangerous.</p>
+        <p>Zero-day attacks exploit unknown vulnerabilities before vendors can patch them. Traditional Intrusion Detection Systems (IDS) rely on known signatures or rules and are fundamentally unable to detect these attacks. Two historical incidents highlight the severity of this threat:</p>
+        <div class="doc-2col">
+          <div class="doc-box">
+            <h4>Stuxnet Worm (2010)</h4>
+            <p>Sophisticated worm targeting Iran's nuclear program. Exploited multiple zero-day vulnerabilities in Windows and Siemens SCADA software. Modified PLCs in uranium enrichment plants, demonstrating that cyberattacks can physically damage critical infrastructure.</p>
+          </div>
+          <div class="doc-box">
+            <h4>TRITON / HATMAN Attack</h4>
+            <p>Attack on an Arabian petrochemical plant's Safety Instrumented Systems (SIS). Exploited a zero-day in the SIS vendor's software, potentially enabling physical harm. Highlighted the direct danger zero-day attacks pose to human safety in industrial environments.</p>
+          </div>
+        </div>
+        <h3>Research Objectives</h3>
+        <div class="steps">
+          <div class="step"><span class="step-n">OBJ 1</span><span class="step-t">Novel application of Autoencoder architecture for zero-day threat detection in critical IIoT infrastructure</span></div>
+          <div class="step"><span class="step-n">OBJ 2</span><span class="step-t">XGBoost-based feature selection method that improves accuracy and efficiency of the deep learning IDS model</span></div>
+          <div class="step"><span class="step-n">OBJ 3</span><span class="step-t">Comprehensive evaluation using both synthetic (NSL-KDD) and realistic (UNSW-NB15) IDS datasets</span></div>
+          <div class="step"><span class="step-n">OBJ 4</span><span class="step-t">Systematic comparison of proposed system against existing state-of-the-art methods</span></div>
+        </div>
+      </div>
+
+      <!-- Background -->
+      <div class="doc-section" id="t1-bg">
+        <h3>IIoT &amp; Critical Infrastructure</h3>
+        <p>The IIoT integrates IoT technologies into industrial processes, enabling connectivity across sensors, actuators, PLCs, and industrial machines. Key characteristics include real-time data collection, automation, predictive maintenance, and scalability across diverse industrial verticals.</p>
+        <p>Critical infrastructure sectors increasingly depend on IIoT, creating a significant attack surface. Key vulnerability categories:</p>
+        <div class="rt-wrap">
+          <table class="rtbl">
+            <thead><tr><th>Vulnerability Type</th><th>Examples</th><th>Countermeasures</th></tr></thead>
+            <tbody>
+              <tr><td>Software</td><td>Outdated systems, code flaws, unpatched components</td><td>Regular updates, patch management</td></tr>
+              <tr><td>Hardware</td><td>Physical interference, tampered devices</td><td>Secure hardware modules, physical controls</td></tr>
+              <tr><td>Network</td><td>Poor encryption, unsecured ports, weak protocols</td><td>Robust encryption, firewalls, IDS/IPS</td></tr>
+              <tr><td>Human Element</td><td>Social engineering, insider threats</td><td>Employee training, access control</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Zero-Day Threat Characteristics</h3>
+        <p>Zero-day threats exploit unknown vulnerabilities with no existing countermeasure. Three core detection challenges:</p>
+        <div class="steps">
+          <div class="step"><span class="step-n">C1</span><span class="step-t"><strong>No known signatures</strong> — traditional IDS cannot match unknown attack patterns; signature databases are inherently reactive</span></div>
+          <div class="step"><span class="step-n">C2</span><span class="step-t"><strong>High false alarm rates</strong> — many existing systems produce excessive false positives, creating alert fatigue and masking genuine threats</span></div>
+          <div class="step"><span class="step-n">C3</span><span class="step-t"><strong>Resource-intensive detection</strong> — sophisticated real-time mechanisms demand substantial computational resources, limiting deployment in resource-constrained IIoT environments</span></div>
+        </div>
+        <h3>Deep Learning Models in IDS</h3>
+        <div class="doc-2col">
+          <div class="doc-box">
+            <h4>Autoencoder</h4>
+            <p>Trained exclusively on benign traffic. Learns to reconstruct normal data with minimal error. When zero-day attack data is presented, reconstruction error is high — used as the anomaly signal. Self-supervised; requires no labelled attack data.</p>
+          </div>
+          <div class="doc-box">
+            <h4>LSTM / GRU / RNN</h4>
+            <p>Recurrent architectures that process sequential network traffic data. LSTM and GRU address the vanishing gradient problem of standard RNNs using gating mechanisms, enabling learning of long-range temporal patterns in traffic.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Methodology -->
+      <div class="doc-section" id="t1-method">
+        <h3>Proposed IDS Framework</h3>
+        <p>The framework operates in three distinct layers: data preprocessing and feature engineering, model training and validation, and comparative evaluation against existing methods.</p>
+        <div class="steps">
+          <div class="step"><span class="step-n">STEP 1</span><span class="step-t"><strong>Data Collection:</strong> NSL-KDD (41 features, 5 classes: Normal, DoS, Probe, R2L, U2R) and UNSW-NB15 (42 features, 9 attack categories including Exploits, Shellcode, Fuzzers, Generic, Worms, DoS, Reconnaissance, Analysis, Backdoor). Both split into train/validation/test subsets.</span></div>
+          <div class="step"><span class="step-n">STEP 2</span><span class="step-t"><strong>Z-Score Normalisation:</strong> Applied to all numerical features using z = (x − μ) / σ. Prevents large-magnitude features from dominating neural network training. Categorical features (protocol_type, service, flag, state) encoded with LabelEncoder before scaling.</span></div>
+          <div class="step"><span class="step-n">STEP 3</span><span class="step-t"><strong>XGBoost Feature Selection:</strong> XGBClassifier computes Feature Importance (FI) values for every attribute. A predefined FI threshold selects the 20 most significant features, reducing dimensionality and computational cost without sacrificing accuracy.</span></div>
+          <div class="step"><span class="step-n">STEP 4</span><span class="step-t"><strong>Model Training:</strong> Four architectures trained independently — Autoencoder, Simple RNN, LSTM, GRU. Binary classification uses binary_crossentropy + Sigmoid; multiclass uses categorical_crossentropy + Softmax. Optimiser: Adam throughout.</span></div>
+          <div class="step"><span class="step-n">STEP 5</span><span class="step-t"><strong>Evaluation:</strong> Metrics: Test Accuracy (TAC), Validation Accuracy (VAC), Precision, Recall, F1-Score. Hardware: Intel Core i7-8568U @ 1.80 GHz, Windows 10. Libraries: Scikit-Learn, Keras (Python).</span></div>
+        </div>
+        <h3>XGBoost Feature Importance Values</h3>
+        <p>Top selected features after applying XGBoost to NSL-KDD (FI threshold applied, 20 features retained):</p>
+        <div class="fblock">NSL-KDD Top Features:
+  src_bytes           FI = 0.4032  ← most predictive
+  protocol_type       FI = 0.1386
+  count               FI = 0.0779
+  level               FI = 0.0560
+  dst_host_srv_rerror_rate  FI = 0.0535
+  dst_host_srv_count  FI = 0.0515
+  logged_in           FI = 0.0336
+  dst_bytes           FI = 0.0298
+
+UNSW-NB15 Top Features:
+  service_dns         FI = 0.7140  ← dominant feature
+  attack_cat_encoded  FI = 0.2060
+  smean               FI = 0.0463
+  sttl                FI = 0.0321
+  dur                 FI = 0.0012</div>
+        <h3>Architecture Formulations</h3>
+        <p><strong>Autoencoder objective</strong> (minimise reconstruction error between input X and reconstructed X'):</p>
+        <div class="fblock">φ, ψ = argmin ||X − (φ ∘ ψ)X||²
+  where φ: X → F (encoder)  |  ψ: F → X' (decoder)
+  Reconstruction error L2: ||x||₂ = √Σᵢ(xᵢ − xᵢ')²</div>
+        <p><strong>LSTM gating equations</strong> (solves vanishing gradient via selective memory):</p>
+        <div class="fblock">Forget gate:   g_p = σ(W_g · [v_{p-1}, x_p] + b_g)
+Input gate:    k_p = σ(W_k · [v_{p-1}, x_p] + b_k)
+Cell state:    S_p = g_p * S_{p-1} + k_p * tanh(W_s · [v_{p-1}, x_p] + b_s)
+Output gate:   r_p = σ(W_r · [v_{p-1}, x_p] + b_r)
+Output:        v_p = r_p * tanh(S_p)</div>
+        <p><strong>GRU equations</strong> (streamlined variant with fewer parameters):</p>
+        <div class="fblock">Update gate:   k_p = σ(W_k · [S_{p-1}, x_p])
+Reset gate:    z_p = σ(W_z · [S_{p-1}, x_p])
+New state:     S_p = (1 − k_p) * S_{p-1} + k_p * tanh(W · [z_p * S_{p-1}, x_p])</div>
+      </div>
+
+      <!-- Results -->
+      <div class="doc-section" id="t1-results">
+        <h3>NSL-KDD — Binary Classification Results</h3>
+        <div class="rt-wrap">
+          <table class="rtbl">
+            <thead><tr><th>Model</th><th>Val. Accuracy</th><th>Precision</th><th>Recall</th><th>F1 Score</th><th>Test Accuracy</th></tr></thead>
+            <tbody>
+              <tr><td class="pm">Autoencoder [PM]</td><td>0.9951</td><td>0.9951</td><td>0.9951</td><td>0.9951</td><td class="best">86.79%</td></tr>
+              <tr><td class="pm">RNN [PM]</td><td>0.9956</td><td>0.9957</td><td>0.9956</td><td>0.9956</td><td>85.53%</td></tr>
+              <tr><td class="pm">LSTM [PM]</td><td>0.9937</td><td>0.9937</td><td>0.9937</td><td>0.9937</td><td>84.14%</td></tr>
+              <tr><td class="pm">GRU [PM]</td><td>0.9954</td><td>0.9954</td><td>0.9954</td><td>0.9954</td><td>83.56%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>NSL-KDD — Multiclass Classification (5 Classes)</h3>
+        <div class="rt-wrap">
+          <table class="rtbl">
+            <thead><tr><th>Model</th><th>Val. Accuracy</th><th>F1 Score</th><th>Test Accuracy</th></tr></thead>
+            <tbody>
+              <tr><td class="pm">Simple RNN [PM]</td><td>0.9963</td><td>0.9963</td><td class="best">85.95%</td></tr>
+              <tr><td class="pm">Autoencoder [PM]</td><td>0.9956</td><td>0.9956</td><td>85.26%</td></tr>
+              <tr><td class="pm">GRU [PM]</td><td>0.9960</td><td>0.9960</td><td>83.99%</td></tr>
+              <tr><td class="pm">LSTM [PM]</td><td>0.9942</td><td>0.9942</td><td>83.23%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>UNSW-NB15 — Binary Classification Results</h3>
+        <div class="rt-wrap">
+          <table class="rtbl">
+            <thead><tr><th>Model</th><th>Val. Accuracy</th><th>F1 Score</th><th>Test Accuracy</th></tr></thead>
+            <tbody>
+              <tr><td class="pm">GRU [PM]</td><td>0.9992</td><td>0.9473</td><td class="best">99.71%</td></tr>
+              <tr><td class="pm">LSTM [PM]</td><td>0.9985</td><td>0.9352</td><td>99.60%</td></tr>
+              <tr><td class="pm">Autoencoder [PM]</td><td>0.9981</td><td>0.9489</td><td>99.57%</td></tr>
+              <tr><td class="pm">Simple RNN [PM]</td><td>0.9255</td><td>0.5343</td><td>89.62%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>UNSW-NB15 — Multiclass Classification (10 Classes)</h3>
+        <div class="rt-wrap">
+          <table class="rtbl">
+            <thead><tr><th>Model</th><th>Val. Accuracy</th><th>F1 Score</th><th>Test Accuracy</th></tr></thead>
+            <tbody>
+              <tr><td class="pm">GRU [PM]</td><td>0.9996</td><td>0.9995</td><td class="best">99.76%</td></tr>
+              <tr><td class="pm">Autoencoder [PM]</td><td>0.9995</td><td>0.9973</td><td class="best">99.75%</td></tr>
+              <tr><td class="pm">LSTM [PM]</td><td>0.9985</td><td>0.8946</td><td>99.58%</td></tr>
+              <tr><td class="pm">Simple RNN [PM]</td><td>0.9858</td><td>0.8577</td><td>98.08%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mini-metrics">
+          <div class="mm"><div class="mm-v">99.75%</div><div class="mm-l">Autoencoder — UNSW multiclass</div></div>
+          <div class="mm"><div class="mm-v">86.79%</div><div class="mm-l">Autoencoder — NSL-KDD binary</div></div>
+          <div class="mm"><div class="mm-v">85.95%</div><div class="mm-l">RNN — NSL-KDD multiclass</div></div>
+          <div class="mm"><div class="mm-v">99.71%</div><div class="mm-l">GRU — UNSW-NB15 binary</div></div>
+        </div>
+      </div>
+
+      <!-- Comparison -->
+      <div class="doc-section" id="t1-compare">
+        <h3>Comparison with State-of-the-Art Methods</h3>
+        <p>Binary classification benchmark against published IDS methods (PM = Proposed Method):</p>
+        <div class="rt-wrap">
+          <table class="rtbl">
+            <thead><tr><th>Method</th><th>Dataset</th><th>Feature Selection</th><th>Test Accuracy</th></tr></thead>
+            <tbody>
+              <tr><td>MCA-LSTM</td><td>UNSW-NB15</td><td>Information Gain</td><td>88.11%</td></tr>
+              <tr><td>RNN (Yin et al.)</td><td>UNSW-NB15</td><td>None</td><td>83.28%</td></tr>
+              <tr><td>FFDNN (Kasongo)</td><td>UNSW-NB15</td><td>Extra Trees</td><td>87.10%</td></tr>
+              <tr><td class="pm">GRU + XGBoost [PM]</td><td>UNSW-NB15</td><td>XGBoost</td><td class="best">99.71%</td></tr>
+              <tr><td class="pm">Autoencoder + XGBoost [PM]</td><td>UNSW-NB15</td><td>XGBoost</td><td class="best">99.57%</td></tr>
+              <tr><td>MCA-LSTM</td><td>NSL-KDD</td><td>Information Gain</td><td>80.52%</td></tr>
+              <tr><td>CNN-LSTM</td><td>NSL-KDD</td><td>None</td><td>74.77%</td></tr>
+              <tr><td class="pm">Autoencoder + XGBoost [PM]</td><td>NSL-KDD</td><td>XGBoost</td><td class="best">86.79%</td></tr>
+              <tr><td class="pm">SimpleRNN + XGBoost [PM]</td><td>NSL-KDD</td><td>XGBoost</td><td class="best">85.52%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Multiclass classification benchmark:</p>
+        <div class="rt-wrap">
+          <table class="rtbl">
+            <thead><tr><th>Method</th><th>Dataset</th><th>Feature Selection</th><th>Test Accuracy</th></tr></thead>
+            <tbody>
+              <tr><td>MCA-LSTM</td><td>UNSW-NB15</td><td>IG</td><td>77.74%</td></tr>
+              <tr><td>FFDNN</td><td>UNSW-NB15</td><td>Extra Trees</td><td>77.16%</td></tr>
+              <tr><td>ANN-MLP</td><td>UNSW-NB15</td><td>Gain Ratio</td><td>76.96%</td></tr>
+              <tr><td class="pm">Autoencoder + XGBoost [PM]</td><td>UNSW-NB15</td><td>XGBoost</td><td class="best">99.75%</td></tr>
+              <tr><td class="pm">GRU + XGBoost [PM]</td><td>UNSW-NB15</td><td>XGBoost</td><td class="best">99.76%</td></tr>
+              <tr><td>MCA-LSTM</td><td>NSL-KDD</td><td>IG</td><td>82.15%</td></tr>
+              <tr><td>GRU (Li et al.)</td><td>NSL-KDD</td><td>None</td><td>82.87%</td></tr>
+              <tr><td>DNN (Tang et al.)</td><td>NSL-KDD</td><td>Empirical</td><td>75.75%</td></tr>
+              <tr><td class="pm">SimpleRNN + XGBoost [PM]</td><td>NSL-KDD</td><td>XGBoost</td><td class="best">85.95%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="hbox"><p>The proposed XGBoost + deep learning combination outperformed all compared methods on both UNSW-NB15 and NSL-KDD across binary and multiclass tasks. The Autoencoder consistently delivered the best balance of precision, recall, and F1-score — establishing it as the most reliable architecture for real-world IIoT deployment.</p></div>
+      </div>
+
+      <!-- Conclusion -->
+      <div class="doc-section" id="t1-conclude">
+        <h3>Conclusion</h3>
+        <p>This research established that combining XGBoost feature selection with Autoencoder-based deep learning produces a highly effective, real-time capable IDS for zero-day detection in IIoT critical infrastructure. The Autoencoder's self-supervised training paradigm — learning only from benign data — makes it uniquely suited to detecting previously unseen attack vectors without requiring labelled attack data.</p>
+        <p>Across all four evaluated architectures and both benchmark datasets, the proposed method consistently outperformed state-of-the-art systems by significant margins, particularly on the realistic UNSW-NB15 dataset (99.75% vs. the next-best 88.11%).</p>
+        <h3>Future Research Directions</h3>
+        <div class="steps">
+          <div class="step"><span class="step-n">F1</span><span class="step-t">Hybrid architectures — combining rule-based IDS with deep learning to leverage the robustness of both approaches</span></div>
+          <div class="step"><span class="step-n">F2</span><span class="step-t">Live IIoT deployment — validating the system in real operational environments for practical resilience testing</span></div>
+          <div class="step"><span class="step-n">F3</span><span class="step-t">Anomaly-based detection extensions for unanticipated attack patterns beyond zero-day classification</span></div>
+          <div class="step"><span class="step-n">F4</span><span class="step-t">Data augmentation via synthetic generation and transfer learning to address training data scarcity</span></div>
+          <div class="step"><span class="step-n">F5</span><span class="step-t">Edge-deployed threat detection to enable sub-millisecond response without centralised infrastructure</span></div>
+          <div class="step"><span class="step-n">F6</span><span class="step-t">Adversarial robustness — assessing and defending against adversarial ML attacks on the IDS itself</span></div>
+          <div class="step"><span class="step-n">F7</span><span class="step-t">Incremental learning paradigms to keep the model current as the threat landscape evolves continuously</span></div>
+        </div>
+      </div>
+    </div><!-- /rw-body -->
+  </div><!-- /rw-card 1 -->
+
+
+  <!-- ══ WORK 2: Federated Learning 5G ══ -->
+  <div class="rw-card">
+    <div class="rw-header">
+      <div class="rw-type report">EPSRC-Funded Technical Report · Cardiff University · June 2023</div>
+      <div class="rw-title">5G Federated Learning System &amp; Simulation Tool: Privacy-Preserving Security for O-RAN Networks</div>
+      <div class="rw-meta-row">
+        <span class="rw-meta-item">Research Assistant: Debabrat Goswami</span>
+        <span class="rw-meta-item">Lead: Hossein Ramezanian MSc</span>
+        <span class="rw-meta-item">Supervisor: Dr. Neetesh Saxena</span>
+        <span class="rw-meta-item">Date: 23 June 2023</span>
+      </div>
+      <div class="rw-overview">
+        Designed and implemented an end-to-end privacy-preserving Federated Learning framework for 5G O-RAN network security. Built two complementary tools: a Flask-based distributed FL system with Differential Privacy (Gaussian mechanism) for real network deployment, and a local simulation environment for evaluating LSTM, GRU, NN, and CNN architectures. Achieved 99.99% system acceptance accuracy. Demonstrated that Differential Privacy adds only marginal performance cost (~0.44% MSE increase for LSTM).
+      </div>
+      <div class="rw-pills">
+        <span class="rw-pill blue">Federated Learning</span><span class="rw-pill blue">5G / O-RAN</span>
+        <span class="rw-pill blue">Differential Privacy</span><span class="rw-pill blue">LSTM</span>
+        <span class="rw-pill blue">GRU / CNN / NN</span><span class="rw-pill blue">Flask REST API</span>
+        <span class="rw-pill blue">Anomaly Detection</span><span class="rw-pill blue">Load Prediction</span>
+        <span class="rw-pill blue">3GPP 5G Dataset</span>
+      </div>
+      <div class="rw-key-metrics">
+        <div class="rkm"><div class="rkm-v">99.99%</div><div class="rkm-l">System acceptance accuracy (FL deployment)</div></div>
+        <div class="rkm"><div class="rkm-v">0.0683</div><div class="rkm-l">Best load prediction MSE (LSTM)</div></div>
+        <div class="rkm"><div class="rkm-v">+0.44%</div><div class="rkm-l">MSE overhead of Differential Privacy</div></div>
+        <div class="rkm"><div class="rkm-v">4</div><div class="rkm-l">DL architectures (+ DP variants each)</div></div>
+        <div class="rkm"><div class="rkm-v">EPSRC</div><div class="rkm-l">UK Research Council funded</div></div>
+      </div>
+    </div>
+
+    <div class="rw-toggle-bar" onclick="toggleDoc('doc2','icon2')">
+      <span class="rw-toggle-label">View Full Technical Documentation</span>
+      <span class="rw-toggle-icon" id="icon2">▼</span>
+    </div>
+
+    <div class="rw-body" id="doc2">
+      <div class="doc-tabs">
+        <div class="dtab active" onclick="showTab(this,'t2-intro')">Introduction</div>
+        <div class="dtab" onclick="showTab(this,'t2-dataset')">Dataset &amp; Background</div>
+        <div class="dtab" onclick="showTab(this,'t2-flask')">Flask FL System</div>
+        <div class="dtab" onclick="showTab(this,'t2-sim')">Simulation System</div>
+        <div class="dtab" onclick="showTab(this,'t2-results')">Results</div>
+        <div class="dtab" onclick="showTab(this,'t2-findings')">Findings &amp; Future Work</div>
+      </div>
+
+      <!-- Introduction -->
+      <div class="doc-section active" id="t2-intro">
+        <h3>Project Overview</h3>
+        <p>Federated Learning (FL) is a distributed machine learning paradigm introduced by Google in 2017. Multiple nodes participate in training a global model — but instead of sharing raw data, each node shares only its local model updates (weights) with a central aggregation server. This preserves data locality and satisfies privacy regulations such as GDPR, making it particularly suitable for sensitive 5G network environments.</p>
+        <p>This project was funded by the EPSRC (Engineering and Physical Sciences Research Council, UK) in collaboration with Thapar Institute of Engineering and Technology (TIET). It investigated the practical application of privacy-preserving FL for 5G O-RAN network security, with two specific technical goals:</p>
+        <div class="doc-2col">
+          <div class="doc-box">
+            <h4>Goal 1 — Networked FL System</h4>
+            <p>A Flask-based federated learning system deployable across real distributed 5G RRU nodes. Implements Federated Averaging with optional Differential Privacy (Gaussian mechanism) for regulatory compliance.</p>
+          </div>
+          <div class="doc-box">
+            <h4>Goal 2 — Simulation Framework</h4>
+            <p>A local OOP-based simulation environment for rapidly evaluating LSTM, GRU, NN, and CNN architectures with and without Differential Privacy, without the constraints of network infrastructure.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dataset -->
+      <div class="doc-section" id="t2-dataset">
+        <h3>5G Network Dataset</h3>
+        <p>The dataset was generated via simulation in accordance with the 3GPP 5G specification. It represents realistic RRU (Remote Radio Unit) cellular network traffic with the following characteristics:</p>
+        <div class="steps">
+          <div class="step"><span class="step-n">DATA</span><span class="step-t"><strong>Content:</strong> Data rate, network area (RRU cell identifier), subscription category (Platinum, Gold, Silver, IoT), and Personal Equipment type (cell phone, smart watch, tablet, vehicle, IoT device)</span></div>
+          <div class="step"><span class="step-n">TIME</span><span class="step-t"><strong>Temporal resolution:</strong> Six-month period with a network snapshot taken every 15 minutes — enabling time-series modelling of traffic patterns</span></div>
+          <div class="step"><span class="step-n">FL</span><span class="step-t"><strong>Federated structure:</strong> Each RRU cell is treated as an independent federated client with its own local data slice — matching the real-world topology of 5G O-RAN deployments</span></div>
+          <div class="step"><span class="step-n">ANOMALY</span><span class="step-t"><strong>Anomaly injection:</strong> Unexpected large traffic bursts injected into the dataset to replicate real-world attack or anomalous conditions, enabling anomaly detection evaluation</span></div>
+        </div>
+        <h3>Differential Privacy — Gaussian Mechanism</h3>
+        <p>Differential Privacy (DP) provides a mathematical guarantee: the probability of any analysis output changing significantly due to the inclusion or exclusion of any single individual's data is bounded by a privacy parameter ε. In this project, the Gaussian mechanism adds calibrated Gaussian noise N(0, σ²) to model weights before aggregation:</p>
+        <div class="fblock">DP Gaussian Mechanism:
+  M(x) = f(x) + N(0, Δf² · σ²/ε²)
+  where Δf = sensitivity of function f
+        σ = noise multiplier
+        ε = privacy budget parameter
+
+Applied to: client model weights before upload (Client-DP)
+         OR aggregated global weights (Server-DP)</div>
+      </div>
+
+      <!-- Flask System -->
+      <div class="doc-section" id="t2-flask">
+        <h3>Flask-based Federated Learning System</h3>
+        <p>A Python application leveraging OOP design for modularity, built using the Flask web framework to handle distributed client-server communication across real network interfaces.</p>
+        <h3>FlaskServer Class</h3>
+        <div class="steps">
+          <div class="step"><span class="step-n">GET</span><span class="step-t">Handles client initialisation requests — provides clients with the current global model weights and training configuration</span></div>
+          <div class="step"><span class="step-n">POST</span><span class="step-t">Receives local model weight updates from each client after their local training round completes</span></div>
+          <div class="step"><span class="step-n">AGG</span><span class="step-t">Performs Federated Averaging: averages all received coefficients and intercepts to produce updated global model</span></div>
+          <div class="step"><span class="step-n">EVAL</span><span class="step-t">Evaluates the global model on a held-out evaluation set using: R², MSE, RMSE, MAE, and MSPE metrics</span></div>
+          <div class="step"><span class="step-n">DP</span><span class="step-t">Optional Differential Privacy applied to aggregated weights via Gaussian noise injection before redistribution to clients</span></div>
+        </div>
+        <h3>FlaskClient Class</h3>
+        <div class="steps">
+          <div class="step"><span class="step-n">INIT</span><span class="step-t">Each client (one per RRU cell) is assigned a unique ID and its own CSV data slice. Retrieves initial model from server via GET request</span></div>
+          <div class="step"><span class="step-n">PREP</span><span class="step-t">Preprocesses local data: MinMaxScaler normalisation applied locally — raw data never leaves the client at any stage</span></div>
+          <div class="step"><span class="step-n">TRAIN</span><span class="step-t">Trains local model on its data slice for the specified number of epochs per federated round</span></div>
+          <div class="step"><span class="step-n">SEND</span><span class="step-t">Sends updated model weights (not raw data) to server via POST request, completing the federated round contribution</span></div>
+        </div>
+        <div class="fblock">Federated Averaging (FedAvg):
+  Global Model = (1/N) Σᵢ Local_Modelᵢ
+  where N = number of participating clients
+
+  Per round:
+  1. Server broadcasts global model → all N clients
+  2. Each client trains locally for E epochs
+  3. Each client sends weights to server
+  4. Server computes FedAvg → new global model
+  5. Repeat for Y rounds</div>
+      </div>
+
+      <!-- Simulation System -->
+      <div class="doc-section" id="t2-sim">
+        <h3>Simulation System Architecture</h3>
+        <p>Developed to overcome the network scaling constraints of the Flask system. An OOP Python framework enabling rapid evaluation of multiple deep learning architectures with and without Differential Privacy, all in a local environment.</p>
+        <h3>Server Classes</h3>
+        <div class="doc-2col">
+          <div class="doc-box">
+            <h4>Standard Servers</h4>
+            <ul>
+              <li>LSTMServer — global LSTM model</li>
+              <li>GRUServer — global GRU model</li>
+              <li>NNServer — global Dense NN model</li>
+              <li>CNNServer — global CNN model</li>
+            </ul>
+          </div>
+          <div class="doc-box">
+            <h4>DP Variants (BaseServerDP)</h4>
+            <ul>
+              <li>LSTMServerDP — LSTM + Gaussian noise</li>
+              <li>GRUServerDP — GRU + Gaussian noise</li>
+              <li>NNServerDP — NN + Gaussian noise</li>
+              <li>CNNServerDP — CNN + Gaussian noise</li>
+            </ul>
+          </div>
+        </div>
+        <h3>Client Classes</h3>
+        <p><strong>BaseClient / DeepLearningClient:</strong> Each client is initialised with a unique ID, a MinMaxScaler-normalised local data slice, and the initial global model. Per round: load global model → train on local batch → submit weight update → receive new global model.</p>
+        <div class="fblock">Simulation Pipeline:
+  1. Initialise: N clients, global model, dataset slicing
+  2. For each round r in [1..R]:
+     a. Distribute global model to all clients
+     b. Each client trains locally (Epochs=1, Batch=32)
+     c. Collect all N weight updates
+     d. Server: FedAvg aggregation (+ optional DP noise)
+     e. Update global model
+  3. Final evaluation on held-out test set
+  Metrics: MSE, RMSE, MAE (load prediction task)</div>
+      </div>
+
+      <!-- Results -->
+      <div class="doc-section" id="t2-results">
+        <h3>Load Prediction Results (5G Network Traffic)</h3>
+        <p>All models evaluated for the load prediction task (Epochs=1, Batch Size=32, Target="Load"). Results shown with and without Differential Privacy:</p>
+        <div class="rt-wrap">
+          <table class="rtbl">
+            <thead><tr><th>Algorithm</th><th>Privacy</th><th>MSE</th><th>RMSE</th><th>MAE</th></tr></thead>
+            <tbody>
+              <tr><td>LSTM</td><td>Normal</td><td class="best">0.0683</td><td>0.2614</td><td>0.1552</td></tr>
+              <tr><td>LSTM</td><td>With DP</td><td>0.0727</td><td>0.2697</td><td>0.1527</td></tr>
+              <tr><td>NN</td><td>Normal</td><td>0.0990</td><td>0.3146</td><td>0.2011</td></tr>
+              <tr><td>NN</td><td>With DP</td><td>0.1032</td><td>0.3212</td><td>0.2044</td></tr>
+              <tr><td>GRU</td><td>Normal</td><td>0.1213</td><td>0.3483</td><td>0.2222</td></tr>
+              <tr><td>GRU</td><td>With DP</td><td>0.1248</td><td>0.3533</td><td>0.2228</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Anomaly Detection</h3>
+        <p>Federated models were evaluated against injected traffic anomalies (unexpected burst events) in the 5G dataset. The distributed federated approach — with no raw data sharing — achieved a system acceptance accuracy of 99.99% across all evaluated traffic profiles in the Flask-based deployment.</p>
+        <div class="mini-metrics">
+          <div class="mm"><div class="mm-v">99.99%</div><div class="mm-l">System acceptance accuracy</div></div>
+          <div class="mm"><div class="mm-v">0.0683</div><div class="mm-l">LSTM MSE (best)</div></div>
+          <div class="mm"><div class="mm-v">0.0727</div><div class="mm-l">LSTM MSE with DP (+0.044)</div></div>
+          <div class="mm"><div class="mm-v">6 months</div><div class="mm-l">Dataset time span evaluated</div></div>
+        </div>
+        <div class="hbox">
+          <p><strong style="color:var(--accent)">Key result:</strong> Differential Privacy introduces only a marginal accuracy cost of ~0.44% additional MSE for LSTM, demonstrating that strong privacy guarantees are achievable without significantly compromising model utility in 5G federated security systems.</p>
+        </div>
+      </div>
+
+      <!-- Findings -->
+      <div class="doc-section" id="t2-findings">
+        <h3>Key Findings</h3>
+        <div class="steps">
+          <div class="step"><span class="step-n">F1</span><span class="step-t"><strong>Privacy-Utility balance is achievable:</strong> DP overhead is marginal (~0.44% MSE for LSTM), proving that privacy-preserving FL is viable for production 5G security systems without unacceptable accuracy trade-offs</span></div>
+          <div class="step"><span class="step-n">F2</span><span class="step-t"><strong>Federated vs. Centralised:</strong> Federated approach achieves comparable performance to centralised training while keeping raw RRU traffic data fully local — directly enabling GDPR-compliant 5G network management</span></div>
+          <div class="step"><span class="step-n">F3</span><span class="step-t"><strong>LSTM outperforms GRU and NN for load prediction:</strong> LSTM's sequential memory is better suited to the time-series nature of 5G RRU traffic data (MSE 0.0683 vs. GRU 0.1213)</span></div>
+          <div class="step"><span class="step-n">F4</span><span class="step-t"><strong>OOP architecture enables easy extensibility:</strong> New model types (e.g., Transformer, Attention) can be added by inheriting from BaseServer/BaseClient with minimal code changes</span></div>
+        </div>
+        <h3>Technical Challenges</h3>
+        <p>Scaling the Flask-based networked system to large numbers of concurrent clients proved non-trivial due to thread management, socket handling, and synchronisation overhead. Serialisation/deserialisation of deep learning model weights across HTTP boundaries required careful engineering. The Simulation System was developed specifically to allow exploration of a broader range of architectures without these networking constraints.</p>
+        <h3>Future Work</h3>
+        <div class="steps">
+          <div class="step"><span class="step-n">FW1</span><span class="step-t">Alternative aggregation algorithms beyond FedAvg — FedProx, FedNova, FedAdam — for heterogeneous client data distributions</span></div>
+          <div class="step"><span class="step-n">FW2</span><span class="step-t">Byzantine-fault-tolerant aggregation to defend against adversarial or compromised federated clients</span></div>
+          <div class="step"><span class="step-n">FW3</span><span class="step-t">Integration with live O-RAN near-RT RIC xApp interfaces for real-time production deployment and testing</span></div>
+          <div class="step"><span class="step-n">FW4</span><span class="step-t">Extension to 6G architectural requirements, including sub-terahertz frequency bands and AI-native network design</span></div>
+          <div class="step"><span class="step-n">FW5</span><span class="step-t">Horizontal scaling of Flask system to hundreds of concurrent clients using asynchronous communication and load balancing</span></div>
+        </div>
+      </div>
+
+    </div><!-- /rw-body 2 -->
+  </div><!-- /rw-card 2 -->
+
+  <!-- ══ WORK 3: Cultural Heritage ══ -->
+  <div class="rw-card">
+    <div class="rw-header">
+      <div class="rw-type project">KU SEED Grant Research · Kaziranga University · 2022–2023</div>
+      <div class="rw-title">Deep Learning for Cultural Heritage Preservation: Bihu Dance Form Classification</div>
+      <div class="rw-meta-row">
+        <span class="rw-meta-item">Research Assistant: Debabrat Goswami</span>
+        <span class="rw-meta-item">Funding: KU SEED Research Grant</span>
+        <span class="rw-meta-item">Department: Computer Science, Kaziranga University</span>
+      </div>
+      <div class="rw-overview">
+        Led a university-funded research project applying convolutional deep learning to digitally preserve and classify Bihu dance forms from Assam, India. Designed CNN architectures including MobileNetV2 with transfer learning and data augmentation. Deployed a real-time web application via Flask API for live dance form identification, achieving 90% classification accuracy.
+      </div>
+      <div class="rw-pills">
+        <span class="rw-pill green">CNN</span><span class="rw-pill green">MobileNetV2</span>
+        <span class="rw-pill green">Transfer Learning</span><span class="rw-pill green">Data Augmentation</span>
+        <span class="rw-pill green">Flask Web App</span><span class="rw-pill green">Computer Vision</span>
+        <span class="rw-pill green">Cultural AI</span>
+      </div>
+      <div class="rw-key-metrics">
+        <div class="rkm"><div class="rkm-v">90%</div><div class="rkm-l">Classification accuracy achieved</div></div>
+        <div class="rkm"><div class="rkm-v">Real-time</div><div class="rkm-l">Live web app deployment</div></div>
+        <div class="rkm"><div class="rkm-v">Grant</div><div class="rkm-l">KU SEED funded project</div></div>
+      </div>
+    </div>
+
+    <div class="rw-toggle-bar" onclick="toggleDoc('doc3','icon3')">
+      <span class="rw-toggle-label">View Technical Documentation</span>
+      <span class="rw-toggle-icon" id="icon3">▼</span>
+    </div>
+
+    <div class="rw-body" id="doc3">
+      <div class="doc-section active" style="display:block">
+        <h3>Project Overview</h3>
+        <p>This KU SEED-funded research project applied deep learning to the preservation and automatic classification of Bihu, a traditional dance form of Assam, India. The project addressed both a computer vision challenge (pose and motion classification from images) and a cultural preservation goal — creating a scalable, accessible digital archive for Indian intangible heritage.</p>
+        <h3>Technical Approach</h3>
+        <div class="steps">
+          <div class="step"><span class="step-n">01</span><span class="step-t"><strong>Dataset Construction:</strong> Custom image dataset compiled covering distinct Bihu dance postures and forms. Dataset curated, cleaned, and annotated for supervised classification training</span></div>
+          <div class="step"><span class="step-n">02</span><span class="step-t"><strong>Model Architecture:</strong> MobileNetV2 used as base architecture via transfer learning — pretrained ImageNet weights provide strong low-level feature representations, fine-tuned on the Bihu dataset</span></div>
+          <div class="step"><span class="step-n">03</span><span class="step-t"><strong>Data Augmentation:</strong> Rotation, horizontal flip, zoom, and brightness adjustment applied to improve generalisation and address limited dataset size — common challenge in specialised cultural datasets</span></div>
+          <div class="step"><span class="step-n">04</span><span class="step-t"><strong>Training:</strong> CNN trained using categorical cross-entropy loss, Adam optimiser, and early stopping to prevent overfitting. Validation accuracy monitored across epochs</span></div>
+          <div class="step"><span class="step-n">05</span><span class="step-t"><strong>Deployment:</strong> Flask REST API built to serve the trained model. Web application accepts image input and returns real-time classification with confidence scores — demonstrating a full research-to-deployment pipeline</span></div>
+        </div>
+        <h3>Results &amp; Impact</h3>
+        <div class="mini-metrics">
+          <div class="mm"><div class="mm-v">90%</div><div class="mm-l">Classification accuracy</div></div>
+          <div class="mm"><div class="mm-v">MobileNetV2</div><div class="mm-l">Base architecture (transfer learning)</div></div>
+          <div class="mm"><div class="mm-v">Flask</div><div class="mm-l">Real-time web deployment</div></div>
+        </div>
+        <div class="hbox"><p>This project demonstrated competence across the full ML pipeline — from data collection and model design through to web deployment — and highlighted the applicability of deep learning techniques beyond traditional domains, including cultural preservation and digital humanities.</p></div>
+      </div>
+    </div>
+  </div><!-- /rw-card 3 -->
+
+</div>
+</section>
+
+<!-- ════════ EXPERIENCE ════════ -->
+<section id="experience" class="sp">
+<div class="container">
+  <div class="slabel">Experience</div>
+  <h2>Professional Experience</h2>
+  <div class="timeline">
+    <div class="tli"><div class="tlh"><div><div class="tl-role">Cybersecurity Analyst</div><div class="tl-co">SISL Global (HCLtech) · UK, Hybrid</div></div><div class="tl-dt">Jan 2025 – Sep 2025</div></div><div class="tl-desc">Led complex threat investigations aligned with MITRE ATT&amp;CK and ISO 27001. Designed SOC automation workflows reducing manual analyst workload by 30%. Performed in-depth forensic analysis and produced formal investigation reports.</div></div>
+    <div class="tli"><div class="tlh"><div><div class="tl-role">SOC Analyst</div><div class="tl-co">Fortray Global Services · London, UK</div></div><div class="tl-dt">Nov 2023 – Jan 2025</div></div><div class="tl-desc">Developed automated triage scripts in Python and PowerShell, reducing MTTR by 40% for P1/P2 incidents. Applied data-driven threat modelling informed by research. Managed NIST, ISO 27001, and GDPR compliance. Mentored junior analysts.</div></div>
+    <div class="tli"><div class="tlh"><div><div class="tl-role">Infrastructure &amp; Security Engineer</div><div class="tl-co">Fortray Global Services · London, UK</div></div><div class="tl-dt">Jul 2023 – Nov 2023</div></div><div class="tl-desc">Hardened enterprise infrastructure across Active Directory, Microsoft Intune, and VMware. Developed automation scripts for security policy enforcement.</div></div>
+    <div class="tli"><div class="tlh"><div><div class="tl-role">Research Assistant — Federated Learning for 5G</div><div class="tl-co">Cardiff University · EPSRC-Funded</div></div><div class="tl-dt">Feb 2023 – Jul 2023</div></div><div class="tl-desc">Designed and implemented end-to-end FL framework for 5G security, achieving 99.99% accuracy. Built real-time monitoring dashboard. Conducted threat modelling using MITRE ATT&amp;CK and NIST.</div></div>
+    <div class="tli"><div class="tlh"><div><div class="tl-role">Co-Founder &amp; Head of Security Research</div><div class="tl-co">Kloudform · UK Cybersecurity Startup</div></div><div class="tl-dt">2020 – Present</div></div><div class="tl-desc">Co-founded SaaS cybersecurity platform. Designed patent-pending Knowledge Engine integrating ML-driven anomaly detection and vulnerability scanning. Applied federated learning research to real product architecture targeting the $68.7B global cybersecurity market.</div></div>
+    <div class="tli"><div class="tlh"><div><div class="tl-role">Graduate Research Assistant</div><div class="tl-co">Assam Kaziranga University · KU SEED Grant-Funded</div></div><div class="tl-dt">Jun 2022 – Jan 2023</div></div><div class="tl-desc">Led funded CNN research for cultural heritage classification, achieving 90% accuracy. Deployed real-time Flask web application.</div></div>
+    <div class="tli"><div class="tlh"><div><div class="tl-role">SOC Analyst</div><div class="tl-co">Aviyantrik Consulting Service · India</div></div><div class="tl-dt">Feb 2022 – Feb 2023</div></div><div class="tl-desc">Monitored 1,000+ endpoints using Microsoft Sentinel and LogRhythm SIEM. Authored custom KQL queries for advanced threat detection. Supported PCI DSS, HIPAA, and GDPR compliance.</div></div>
+  </div>
+</div>
+</section>
+
+<!-- ════════ EDUCATION ════════ -->
+<section id="education" class="sp-alt">
+<div class="container">
+  <div class="slabel">Education</div>
+  <h2>Academic Background</h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-deg">MSc Cyber Security</div>
+      <div class="edu-uni">Cardiff University, United Kingdom</div>
+      <div class="edu-yr">2022 – 2023 · NCSC-Certified Programme</div>
+      <span class="edu-gr">Merit</span>
+      <div class="edu-body"><strong>Dissertation:</strong> Deep Learning-based Threat Detection in IIoT against Zero-day Attacks<br>Supervisor: Dr. Neetesh Saxena<br><br><strong>Key Modules:</strong> Network Security, Cryptography, Penetration Testing, Malware Analysis, Digital Forensics, ML for Cybersecurity, Privacy &amp; Data Ethics</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-deg">B.Tech in Computer Science</div>
+      <div class="edu-uni">Assam Kaziranga University, India</div>
+      <div class="edu-yr">2018 – 2022</div>
+      <span class="edu-gr">Merit</span>
+      <div class="edu-body"><strong>Research Project:</strong> Deep Learning for Cultural Heritage Preservation (Bihu Dance Classification) · KU SEED Grant-Funded<br><br><strong>Key Areas:</strong> Computer Science Fundamentals, Algorithms, Machine Learning, Computer Networks, Database Systems</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ════════ SKILLS ════════ -->
+<section id="skills" class="sp">
+<div class="container">
+  <div class="slabel">Skills</div>
+  <h2>Technical Expertise</h2>
+  <div class="sgrid">
+    <div class="sg"><div class="sg-t">ML &amp; AI</div><div class="chips"><span class="chip">Federated Learning</span><span class="chip">Anomaly Detection</span><span class="chip">Autoencoder</span><span class="chip">LSTM / GRU / RNN</span><span class="chip">XGBoost</span><span class="chip">CNN / MobileNetV2</span><span class="chip">Transfer Learning</span></div></div>
+    <div class="sg"><div class="sg-t">Programming</div><div class="chips"><span class="chip">Python</span><span class="chip">PowerShell</span><span class="chip">Bash</span><span class="chip">JavaScript</span><span class="chip">SQL</span><span class="chip">KQL</span><span class="chip">Java</span><span class="chip">C</span></div></div>
+    <div class="sg"><div class="sg-t">ML Libraries</div><div class="chips"><span class="chip">TensorFlow</span><span class="chip">Keras</span><span class="chip">Scikit-learn</span><span class="chip">NumPy / Pandas</span><span class="chip">Matplotlib</span><span class="chip">Flask</span></div></div>
+    <div class="sg"><div class="sg-t">Security Tools</div><div class="chips"><span class="chip">Microsoft Sentinel</span><span class="chip">Splunk</span><span class="chip">Nessus</span><span class="chip">Burp Suite</span><span class="chip">Wireshark</span><span class="chip">LogRhythm</span><span class="chip">Qualys</span></div></div>
+    <div class="sg"><div class="sg-t">Standards &amp; Frameworks</div><div class="chips"><span class="chip">MITRE ATT&amp;CK</span><span class="chip">NIST CSF</span><span class="chip">ISO 27001</span><span class="chip">GDPR</span><span class="chip">PCI DSS</span><span class="chip">HIPAA</span><span class="chip">OWASP</span></div></div>
+    <div class="sg"><div class="sg-t">Networking &amp; Cloud</div><div class="chips"><span class="chip">TCP/IP</span><span class="chip">5G Architecture</span><span class="chip">IDS/IPS</span><span class="chip">Active Directory</span><span class="chip">VMware</span><span class="chip">Azure</span><span class="chip">AWS</span></div></div>
+  </div>
+</div>
+</section>
+
+<!-- ════════ CERTS ════════ -->
+<section id="certs" class="sp-alt">
+<div class="container">
+  <div class="slabel">Certifications</div>
+  <h2>Certifications &amp; Memberships</h2>
+  <div class="cgrid">
+    <div class="ccard"><div class="ccard-n">Certified Cyber Professional (CCP)</div><div class="ccard-i">NCSC · UK Government</div><div class="ccard-y">2022 – 2026</div></div>
+    <div class="ccard"><div class="ccard-n">Microsoft Security Operations Analyst (SC-200)</div><div class="ccard-i">Microsoft</div><div class="ccard-y">2024 – 2026</div></div>
+    <div class="ccard"><div class="ccard-n">IBM Data Science Professional Certificate</div><div class="ccard-i">IBM</div><div class="ccard-y">2022 – 2027</div></div>
+    <div class="ccard"><div class="ccard-n">Cybersecurity Asset Management Specialist</div><div class="ccard-i">Qualys</div><div class="ccard-y">2024 – 2025</div></div>
+    <div class="ccard"><div class="ccard-n">Oracle Cloud Infrastructure Foundations Associate</div><div class="ccard-i">Oracle</div><div class="ccard-y">2023 – 2025</div></div>
+    <div class="ccard"><div class="ccard-n">Member, British Computer Society (MBCS)</div><div class="ccard-i">BCS</div><div class="ccard-y">2022 – 2025</div></div>
+  </div>
+</div>
+</section>
+
+<!-- ════════ CONTACT ════════ -->
+<section id="contact" class="sp">
+<div class="container">
+  <div class="contact-inner">
+    <div class="slabel" style="justify-content:center">Contact</div>
+    <h2>Let's Work Together</h2>
+    <p>I am actively seeking PhD supervisors and research positions in Cybersecurity, AI for Security, and Distributed Systems. If you are working on problems at this intersection, I would love to connect.</p>
+    <div class="clinks">
+      <a href="mailto:debabratgoswami321@gmail.com" class="clink"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>Email</a>
+      <a href="https://www.linkedin.com/in/debabrat-goswami" target="_blank" class="clink"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z"/></svg>LinkedIn</a>
+      <a href="https://github.com/debabrat321" target="_blank" class="clink"><svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 002 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0012 2z"/></svg>GitHub</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer>Debabrat Goswami &nbsp;·&nbsp; debabratgoswami321@gmail.com &nbsp;·&nbsp; Southampton, UK &nbsp;·&nbsp; PhD Applicant 2025</footer>
+
+<script>
+// Toggle expand/collapse of each research work card
+function toggleDoc(bodyId, iconId) {
+  const body = document.getElementById(bodyId);
+  const icon = document.getElementById(iconId);
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  icon.classList.toggle('open', !isOpen);
+}
+
+// Tab switching within each doc
+function showTab(clickedTab, sectionId) {
+  // Find the parent doc body
+  const tabBar = clickedTab.parentElement;
+  const docBody = tabBar.parentElement;
+
+  // Deactivate all tabs in this bar
+  tabBar.querySelectorAll('.dtab').forEach(t => t.classList.remove('active'));
+  clickedTab.classList.add('active');
+
+  // Hide all sections in this doc body
+  docBody.querySelectorAll('.doc-section').forEach(s => s.classList.remove('active'));
+
+  // Show the target section
+  const target = document.getElementById(sectionId);
+  if (target) target.classList.add('active');
+}
+</script>
+</body>
+</html>
